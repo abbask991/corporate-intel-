@@ -1,0 +1,19 @@
+# python
+**/__pycache__/
+*.pyc
+backend/.venv/
+.venv/
+
+# node / next
+rasd/node_modules/
+rasd/.next/
+rasd/out/
+rasd/tsconfig.tsbuildinfo
+
+# env / secrets
+.env
+.env.local
+.env*.local
+
+# os
+.DS_Store

@@ -1,0 +1,32 @@
+# Render Blueprint — Corporate Intelligence API.
+# New + → Blueprint → connect this repo. Set the sync:false secrets in the dashboard.
+services:
+  - type: web
+    name: corporate-intel-api
+    runtime: python
+    rootDir: backend
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      - key: CORS_ORIGINS
+        value: "http://localhost:3000"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: APIFY_TOKEN
+        sync: false
+      - key: SERPAPI_KEY
+        sync: false
+      - key: GOOGLE_PLACES_KEY
+        sync: false
+      - key: TWITTERAPI_IO_KEY
+        sync: false
+      - key: REDIS_URL
+        sync: false
